@@ -1,0 +1,45 @@
+@font-face { font-family: GiftSerif; src: url('./fonts/quote.woff') format('woff'); font-display: swap; }
+:root { color-scheme: dark; font-family: Georgia, serif; background: #090609; }
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; min-width: 280px; width: 100%; min-height: 100%; }
+button { font: inherit; }
+button:focus-visible { outline: 2px solid var(--cream); outline-offset: 5px; }
+.gift { position: relative; min-height: 100vh; min-height: 100dvh; overflow: hidden; background: var(--ink); color: var(--cream); }
+.gift > div:has(> canvas) { position: absolute !important; inset: 0; animation: scene-enter 2s both; }
+canvas { display: block; touch-action: none; }
+.stars { position: absolute; inset: 0; pointer-events: none; opacity: .7; background-image: radial-gradient(1px 1px at 13% 22%, #e7c1bd 98%, transparent), radial-gradient(1px 1px at 78% 18%, #e7c1bd 98%, transparent), radial-gradient(1px 1px at 24% 77%, #e7c1bd 98%, transparent), radial-gradient(1.5px 1.5px at 83% 72%, #d3a7a9 98%, transparent), radial-gradient(1px 1px at 55% 83%, #e7c1bd 98%, transparent), radial-gradient(ellipse at 50% 48%, #2c171f 0%, transparent 58%); }
+.welcome { position: relative; z-index: 2; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 5rem 1.5rem 6rem; text-align: center; animation: appear 1.6s both; }
+.welcome-inner { width: min(100%, 660px); }
+.ornament, .dedication-mark { display: block; color: var(--rose); font-size: 1rem; }
+.ornament { margin-bottom: 2.2rem; }
+.recipient { color: var(--rose); font-size: .85rem; letter-spacing: .15em; text-transform: uppercase; }
+h1 { max-width: 650px; margin: 0 auto; font-family: GiftSerif, Georgia, serif; font-weight: 400; font-size: clamp(3.1rem, 7.5vw, 6.8rem); line-height: 1.03; letter-spacing: -.035em; text-wrap: balance; }
+.intro { max-width: 400px; margin: 1.7rem auto 2.4rem; color: #d3c3c0; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.75; }
+.discover { min-height: 52px; padding: .85rem 2.3rem; border: 1px solid #bd8e98; background: transparent; color: var(--cream); cursor: pointer; letter-spacing: .04em; transition: background .3s, border-color .3s; }
+.discover:hover:not(:disabled) { background: #e4b1b91c; border-color: var(--cream); }
+.discover:disabled { cursor: wait; opacity: .65; }
+.notice { max-width: 420px; margin: 1.5rem auto 0; color: #c9b9b6; font: .85rem/1.5 system-ui, sans-serif; }
+.welcome-foot { position: absolute; bottom: max(2rem, env(safe-area-inset-bottom)); color: #ae858b; font: .62rem/1.2 system-ui, sans-serif; letter-spacing: .24em; }
+.fallback-scene { position: absolute; inset: 0; display: grid; place-items: center; animation: scene-enter 2s both; }
+.light-flower { height: min(70vh, 560px); max-width: 70vw; color: #dba5af; filter: drop-shadow(0 0 12px #a85a6c); opacity: .8; }
+.sound-control { position: absolute; z-index: 4; right: max(1rem, env(safe-area-inset-right)); top: max(1rem, env(safe-area-inset-top)); min-height: 44px; padding: .5rem .8rem; border: 0; background: #09060999; color: #ead7d3; font: .7rem system-ui, sans-serif; letter-spacing: .06em; cursor: pointer; }
+.dedication { position: absolute; z-index: 3; inset: 0; display: flex; align-items: center; justify-content: flex-end; pointer-events: none; animation: appear 2.5s both; }
+.dedication-inner { pointer-events: auto; width: min(31rem, 40vw); max-height: 100%; overflow: auto; padding: 3rem clamp(2rem, 5vw, 6rem) 3rem 2rem; background: linear-gradient(90deg, transparent, #090609dd 22%, #090609ef); color: #d9c7c4; font-size: 1rem; line-height: 1.7; }
+.dedication-mark { margin-bottom: 1.6rem; }
+.dedication-lead { margin: 0 0 1.1rem; color: var(--cream); font-family: GiftSerif, Georgia, serif; font-size: clamp(1.6rem, 2.2vw, 2.3rem); line-height: 1.22; }
+.signature { color: var(--rose); font-style: italic; margin: 1.3rem 0; }
+.replay { min-height: 44px; padding: .5rem 0; border: 0; border-bottom: 1px solid #ad7e88; background: transparent; color: var(--cream); cursor: pointer; font-size: .85rem; text-align: left; }
+.replay span { padding-left: .5rem; color: var(--rose); }
+@keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scene-enter { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 700px) {
+  .welcome { padding-inline: 1.6rem; }
+  .ornament { margin-bottom: 1.6rem; }
+  .intro { margin: 1.4rem auto 2rem; }
+  .dedication { align-items: flex-end; }
+  .dedication-inner { width: 100%; max-height: 48dvh; padding: 2.5rem 1.5rem max(1.2rem, env(safe-area-inset-bottom)); background: linear-gradient(0deg, #090609f5 65%, #09060900); font-size: .9rem; line-height: 1.5; }
+  .dedication-mark { margin-bottom: .6rem; }
+  .dedication-lead { max-width: 32rem; font-size: clamp(1.4rem, 6vw, 1.8rem); }
+  .signature { margin: .7rem 0; }
+}
+@media (prefers-reduced-motion: reduce) { .welcome, .dedication, .fallback-scene, .gift > div:has(> canvas) { animation-duration: .01ms; } }
